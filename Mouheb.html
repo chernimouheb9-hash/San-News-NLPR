@@ -1,0 +1,1024 @@
+```html
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>شبكة صحافة NewLife | NewLife News Network</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-deep: #042412;
+      --bg-main: #052e16;
+      --bg-surface: rgba(6, 78, 59, 0.72);
+      --bg-card: rgba(20, 83, 45, 0.58);
+      --border-color: rgba(192, 132, 252, 0.25);
+      --border-strong: rgba(168, 85, 247, 0.55);
+      --text-main: #f8fafc;
+      --text-muted: #cbd5e1;
+      --accent: #a855f7;
+      --accent-light: #d8b4fe;
+      --accent-hover: #9333ea;
+      --accent-soft: rgba(168, 85, 247, 0.16);
+      --danger: #ef4444;
+      --shadow-lg: 0 22px 50px rgba(0, 0, 0, 0.36);
+      --radius-xl: 22px;
+      --radius-lg: 16px;
+      --radius-md: 12px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: var(--bg-main);
+      background-image:
+        radial-gradient(circle at 12% 14%, rgba(168, 85, 247, 0.2), transparent 34%),
+        radial-gradient(circle at 88% 10%, rgba(16, 185, 129, 0.16), transparent 36%),
+        radial-gradient(circle at 50% 90%, rgba(168, 85, 247, 0.12), transparent 40%),
+        linear-gradient(180deg, var(--bg-deep) 0%, var(--bg-main) 50%, #031e0f 100%);
+      color: var(--text-main);
+      line-height: 1.75;
+      min-height: 100vh;
+    }
+
+    ::-webkit-scrollbar {
+      width: 9px;
+    }
+    ::-webkit-scrollbar-track {
+      background: var(--bg-deep);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #14532d;
+      border-radius: 999px;
+      border: 2px solid var(--bg-deep);
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: var(--accent);
+    }
+
+    .container {
+      width: min(1160px, 92%);
+      margin: 0 auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(4, 36, 18, 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 0;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text-main);
+      font-weight: 900;
+      font-size: 1.15rem;
+    }
+
+    .brand-badge {
+      background: linear-gradient(135deg, #c084fc, #7e22ce);
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 800;
+      padding: 4px 11px;
+      border-radius: 999px;
+      letter-spacing: 0.4px;
+      box-shadow: 0 6px 18px rgba(168, 85, 247, 0.35);
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+      transition: color 0.2s, background 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: #fff;
+      background: var(--accent-soft);
+    }
+
+    .hero {
+      padding: 58px 0 38px;
+      display: grid;
+      grid-template-columns: 1.28fr 0.92fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    .panel {
+      background: linear-gradient(155deg, var(--bg-surface), var(--bg-card));
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-xl);
+      padding: 28px;
+      box-shadow: var(--shadow-lg);
+      transition: transform 0.22s ease, border-color 0.22s ease;
+    }
+
+    .panel:hover {
+      border-color: var(--border-strong);
+    }
+
+    .hero-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      border: 1px solid var(--border-color);
+      color: var(--accent-light);
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.85rem, 3.2vw, 2.55rem);
+      font-weight: 900;
+      line-height: 1.3;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(90deg, #e9d5ff, #a855f7);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero p {
+      color: var(--text-muted);
+      margin-bottom: 24px;
+      font-size: 1rem;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border: 1px solid transparent;
+      border-radius: var(--radius-md);
+      padding: 11px 20px;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      text-decoration: none;
+      transition: transform 0.16s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #a855f7, #7e22ce);
+      color: #fff;
+      box-shadow: 0 10px 24px rgba(168, 85, 247, 0.3);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #b66df9, #9333ea);
+      box-shadow: 0 12px 28px rgba(168, 85, 247, 0.42);
+    }
+
+    .btn-outline {
+      background: rgba(4, 36, 18, 0.6);
+      color: var(--text-main);
+      border-color: var(--border-color);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent-light);
+      background: rgba(168, 85, 247, 0.12);
+    }
+
+    .btn-danger {
+      background: rgba(239, 68, 68, 0.16);
+      color: #fecaca;
+      border-color: rgba(239, 68, 68, 0.48);
+    }
+
+    .btn-danger:hover {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .radio-box {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      width: fit-content;
+      padding: 5px 13px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      background: var(--accent-soft);
+      color: var(--accent-light);
+      border: 1px solid var(--border-color);
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #c084fc;
+      box-shadow: 0 0 0 0 rgba(192, 132, 252, 0.7);
+      animation: pulse 1.8s infinite;
+    }
+
+    .dot.off {
+      background: #94a3b8;
+      box-shadow: none;
+      animation: none;
+    }
+
+    @keyframes pulse {
+      0% { box-shadow: 0 0 0 0 rgba(192, 132, 252, 0.65); }
+      70% { box-shadow: 0 0 0 8px rgba(192, 132, 252, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(192, 132, 252, 0); }
+    }
+
+    .eq-bars {
+      display: inline-flex;
+      align-items: flex-end;
+      gap: 4px;
+      height: 22px;
+      margin-top: 12px;
+    }
+
+    .eq-bars span {
+      width: 4px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #e9d5ff, #a855f7);
+      animation: eq 1.1s ease-in-out infinite;
+    }
+
+    .eq-bars span:nth-child(1) { height: 9px; animation-delay: 0s; }
+    .eq-bars span:nth-child(2) { height: 20px; animation-delay: 0.18s; }
+    .eq-bars span:nth-child(3) { height: 13px; animation-delay: 0.34s; }
+    .eq-bars span:nth-child(4) { height: 22px; animation-delay: 0.5s; }
+    .eq-bars span:nth-child(5) { height: 11px; animation-delay: 0.66s; }
+
+    .eq-bars.paused span {
+      animation: none;
+      height: 5px;
+      opacity: 0.4;
+    }
+
+    @keyframes eq {
+      0%, 100% { transform: scaleY(0.45); }
+      50% { transform: scaleY(1); }
+    }
+
+    section {
+      padding: 40px 0;
+    }
+
+    .section-head {
+      margin-bottom: 24px;
+    }
+
+    .section-title {
+      font-size: 1.65rem;
+      font-weight: 900;
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-title::before {
+      content: "";
+      width: 6px;
+      height: 26px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #d8b4fe, #9333ea);
+      display: inline-block;
+    }
+
+    .section-sub {
+      color: var(--text-muted);
+      font-size: 0.96rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    label {
+      display: block;
+      font-weight: 700;
+      font-size: 0.9rem;
+      margin-bottom: 6px;
+      color: #e2e8f0;
+    }
+
+    input,
+    select,
+    textarea {
+      width: 100%;
+      background: rgba(4, 36, 18, 0.85);
+      color: var(--text-main);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 11px 14px;
+      font-family: inherit;
+      font-size: 0.94rem;
+      margin-bottom: 16px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(168, 85, 247, 0.2);
+    }
+
+    .preview-panel {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .chat-preview {
+      background: rgba(3, 24, 12, 0.92);
+      border: 1px solid var(--border-strong);
+      border-right: 4px solid var(--accent);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      font-size: 0.95rem;
+      color: var(--accent-light);
+      word-break: break-word;
+      margin: 12px 0 20px;
+    }
+
+    .price-box {
+      background: rgba(4, 36, 18, 0.65);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      margin-bottom: 18px;
+    }
+
+    .price-tag {
+      font-size: 1.85rem;
+      font-weight: 900;
+      color: var(--accent-light);
+      line-height: 1.2;
+    }
+
+    .member-card {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .member-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .member-top {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-top: 14px;
+    }
+
+    .avatar {
+      width: 54px;
+      height: 54px;
+      border-radius: 16px;
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 1.3rem;
+      color: #fff;
+      background: linear-gradient(135deg, #c084fc, #7e22ce);
+      box-shadow: 0 10px 22px rgba(168, 85, 247, 0.32);
+      flex-shrink: 0;
+    }
+
+    .member-name {
+      font-size: 1.38rem;
+      font-weight: 900;
+      line-height: 1.2;
+    }
+
+    .role-badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent-light);
+      border: 1px solid var(--border-color);
+      border-radius: 999px;
+      padding: 3px 11px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-top: 6px;
+    }
+
+    .rules-list {
+      list-style: none;
+      counter-reset: rule;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .rules-list li {
+      counter-increment: rule;
+      background: rgba(4, 36, 18, 0.62);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 16px 18px;
+      color: var(--text-muted);
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 0.94rem;
+    }
+
+    .rules-list li::before {
+      content: counter(rule);
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #a855f7, #7e22ce);
+      color: #fff;
+      font-weight: 800;
+      font-size: 0.85rem;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .role-card h3 {
+      font-size: 1.12rem;
+      color: var(--accent-light);
+      margin-bottom: 6px;
+    }
+
+    .role-card p {
+      color: var(--text-muted);
+      font-size: 0.92rem;
+    }
+
+    .app-summary {
+      display: none;
+      margin-top: 22px;
+      background: rgba(4, 36, 18, 0.88);
+    }
+
+    .app-summary.visible {
+      display: block;
+    }
+
+    .decision-alert {
+      position: fixed;
+      bottom: 24px;
+      left: 24px;
+      width: min(400px, calc(100% - 32px));
+      background: rgba(4, 36, 18, 0.96);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border-strong);
+      border-top: 4px solid var(--accent);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 24px 55px rgba(0, 0, 0, 0.52);
+      z-index: 60;
+      display: none;
+    }
+
+    .decision-alert.open {
+      display: block;
+      animation: slideUp 0.25s ease;
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .decision-alert h4 {
+      color: var(--accent-light);
+      font-size: 1.08rem;
+      font-weight: 800;
+      margin-bottom: 8px;
+    }
+
+    .decision-alert p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .toast {
+      position: fixed;
+      top: 82px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-8px);
+      background: rgba(6, 78, 59, 0.96);
+      color: #fff;
+      border: 1px solid var(--border-strong);
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      z-index: 70;
+      opacity: 0;
+      pointer-events: none;
+      box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35);
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    footer {
+      border-top: 1px solid var(--border-color);
+      padding: 28px 0;
+      margin-top: 36px;
+      color: var(--text-muted);
+      text-align: center;
+      font-size: 0.9rem;
+      background: rgba(3, 24, 12, 0.55);
+    }
+
+    @media (max-width: 860px) {
+      .hero,
+      .grid-2,
+      .grid-3,
+      .rules-list {
+        grid-template-columns: 1fr;
+      }
+
+      .panel {
+        padding: 22px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="#top" class="brand">
+        <span class="brand-badge">NewLife News</span>
+        <span>شبكة صحافة NewLife</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#ads">حاسبة الإعلانات</a>
+        <a href="#team">الطاقم</a>
+        <a href="#charter">الميثاق</a>
+        <a href="#careers">التقديم للوظيفة</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top" class="container">
+    <section class="hero">
+      <div class="panel">
+        <div class="hero-tag">SA-MP Roleplay Media Portal</div>
+        <h1>البوابة الرسمية لـ <span>شبكة صحافة NewLife</span> في SA-MP</h1>
+        <p>
+          تغطية إذاعية مباشرة داخل السيرفر، نشر الإعلانات التجارية عبر أمر <strong>/ad</strong>،
+          واستقبال طلبات الانضمام لفريق التحرير والمذيعين.
+        </p>
+        <div class="btn-row">
+          <a href="#ads" class="btn btn-primary">احسب إعلانك /ad</a>
+          <a href="#careers" class="btn btn-outline">التقديم إلى الوظيفة</a>
+          <a href="https://discord.gg/e4WfggU2w" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+            دخول سيرفر الديسكورد
+          </a>
+        </div>
+      </div>
+
+      <div class="panel radio-box">
+        <div>
+          <div class="status-pill" id="liveBadge">
+            <span class="dot" id="liveDot"></span>
+            <span id="liveStatusText">البث الإذاعي المباشر نشط (/news)</span>
+          </div>
+          <h2 style="margin-top: 14px; font-size: 1.32rem; font-weight: 800;">استوديو البث الحي - NewLife</h2>
+          <p id="liveSubtitle" style="color: var(--text-muted); font-size: 0.93rem; margin-top: 6px;">
+            المذيعون على الهواء الآن لنقل فعاليات المدينة والإعلانات الرسمية داخل اللعبة.
+          </p>
+          <div class="eq-bars" id="eqBars" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+        <div class="btn-row">
+          <button type="button" class="btn btn-primary" id="liveToggleBtn" onclick="toggleLiveBroadcast()">
+            إيقاف البث مؤقتاً
+          </button>
+          <button type="button" class="btn btn-outline" onclick="copyCommand('/tognews', 'تم نسخ الأمر /tognews')">
+            نسخ /tognews
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section id="ads">
+      <div class="section-head">
+        <h2 class="section-title">خدمات الصحافة وحاسبة الإعلانات (/ad)</h2>
+        <p class="section-sub">احسب التكلفة الإجمالية لإعلانك وشاهد معاينة حية لشكل الرسالة داخل شات السيرفر.</p>
+      </div>
+      <div class="grid-2">
+        <div class="panel">
+          <label for="adType">نوع الخدمة الإعلانية</label>
+          <select id="adType" onchange="updateAdCalculator()">
+            <option value="2500">إعلان تجاري عادي (/ad) — $2,500</option>
+            <option value="5000">إعلان فعالية أو مزاد — $5,000</option>
+            <option value="8500">رعاية بث إذاعي مباشر (/news) — $8,500</option>
+          </select>
+
+          <div class="grid-2">
+            <div>
+              <label for="adRepeats">عدد مرات البث</label>
+              <input id="adRepeats" type="number" min="1" max="20" value="2" oninput="updateAdCalculator()" />
+            </div>
+            <div>
+              <label for="adPhone">رقم الهاتف داخل اللعبة (IC)</label>
+              <input id="adPhone" type="text" value="554-120" oninput="updateAdCalculator()" />
+            </div>
+          </div>
+
+          <label for="adText">نص الإعلان</label>
+          <textarea id="adText" rows="3" style="margin-bottom: 0;" oninput="updateAdCalculator()">بيع سيارة رياضية بحالة ممتازة قرب وسط المدينة، السعر قابل للتفاوض.</textarea>
+        </div>
+
+        <div class="panel preview-panel">
+          <div>
+            <h3 style="font-size: 1.15rem; font-weight: 800;">المعاينة الحية داخل السيرفر</h3>
+            <div class="chat-preview" id="adPreview"></div>
+          </div>
+          <div>
+            <div class="price-box">
+              <div style="color: var(--text-muted); font-size: 0.88rem; margin-bottom: 4px;">التكلفة الإجمالية التقديرية</div>
+              <div class="price-tag" id="adTotal">$5,000</div>
+            </div>
+            <button type="button" class="btn btn-primary" onclick="copyCurrentAd()">
+              نسخ أمر الإعلان جاهزاً
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="team">
+      <div class="section-head">
+        <h2 class="section-title">طاقم الصحفيين والمذيعين</h2>
+        <p class="section-sub">الفريق المعتمد لإدارة البث الإذاعي والتحرير داخل شبكة صحافة NewLife.</p>
+      </div>
+      <div class="grid-2">
+        <div class="panel member-card">
+          <div>
+            <div class="status-pill"><span class="dot"></span> متواجد في الخدمة</div>
+            <div class="member-top">
+              <div class="avatar">M</div>
+              <div>
+                <div class="member-name">Mouheb</div>
+                <span class="role-badge">رئيس التحرير ومذيع رئيسي</span>
+              </div>
+            </div>
+            <p style="color: var(--text-muted); margin-top: 14px; font-size: 0.94rem;">
+              مسؤول إدارة البث المباشر، اعتماد الإعلانات الرسمية، ومراجعة طلبات التوظيف.
+            </p>
+          </div>
+          <div>
+            <button type="button" class="btn btn-outline" onclick="copyCommand('Mouheb', 'تم نسخ الاسم: Mouheb')">
+              نسخ اسم Mouheb
+            </button>
+          </div>
+        </div>
+
+        <div class="panel member-card">
+          <div>
+            <div class="status-pill"><span class="dot"></span> متواجد في الخدمة</div>
+            <div class="member-top">
+              <div class="avatar">D</div>
+              <div>
+                <div class="member-name">Dexy</div>
+                <span class="role-badge">مراسل ميداني ومقدم برامج</span>
+              </div>
+            </div>
+            <p style="color: var(--text-muted); margin-top: 14px; font-size: 0.94rem;">
+              مختص بتغطية الفعاليات الميدانية والمقابلات المباشرة مع اللاعبين والقطاعات.
+            </p>
+          </div>
+          <div>
+            <button type="button" class="btn btn-outline" onclick="copyCommand('Dexy', 'تم نسخ الاسم: Dexy')">
+              نسخ اسم Dexy
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="charter">
+      <div class="section-head">
+        <h2 class="section-title">ميثاق العمل الصحفي وقوانين الرول بلاي</h2>
+        <p class="section-sub">يلتزم جميع أعضاء شبكة صحافة NewLife بالضوابط التالية أثناء البث والعمل الميداني.</p>
+      </div>
+      <div class="panel">
+        <ol class="rules-list">
+          <li>الحياد التام وعدم استخدام البث الإذاعي (/news) للتصفية الشخصية أو الإهانات.</li>
+          <li>التحقق من صحة الإعلان وعدم تمرير أي محتوى مخالف لقوانين سيرفر NewLife.</li>
+          <li>احترام مناطق العمليات الأمنية والالتزام بتوجيهات الشرطة أثناء التغطية الميدانية.</li>
+          <li>الفصل الكامل بين معلومات داخل اللعبة (IC) وخارجها (OOC) في كافة التقارير.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section id="careers">
+      <div class="section-head">
+        <h2 class="section-title">التقديم إلى الوظيفة</h2>
+        <p class="section-sub">اختر الدور المناسب وأرسل طلبك ليصلك إشعار فوري لقبول الطلب أو رفضه.</p>
+      </div>
+
+      <div class="grid-3" style="margin-bottom: 22px;">
+        <div class="panel role-card">
+          <h3>مراسل ميداني</h3>
+          <p>تغطية الأحداث المباشرة وإجراء المقابلات داخل المدينة.</p>
+        </div>
+        <div class="panel role-card">
+          <h3>مذيع إذاعي</h3>
+          <p>تقديم الفقرات الحية والفعاليات التفاعلية عبر البث المباشر.</p>
+        </div>
+        <div class="panel role-card">
+          <h3>محرر إعلانات</h3>
+          <p>صياغة ومراجعة إعلانات اللاعبين والمتاجر قبل نشرها.</p>
+        </div>
+      </div>
+
+      <div class="panel">
+        <form id="careerForm" onsubmit="submitApplication(event)">
+          <div class="grid-2">
+            <div>
+              <label for="applicantName">الاسم داخل اللعبة (IC)</label>
+              <input id="applicantName" type="text" required placeholder="مثال: Karim_Benali" />
+            </div>
+            <div>
+              <label for="applicantLevel">المستوى (Level)</label>
+              <input id="applicantLevel" type="number" min="1" required placeholder="مثال: 8" />
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div>
+              <label for="applicantRole">الدور المطلوب</label>
+              <select id="applicantRole">
+                <option value="مراسل ميداني">مراسل ميداني</option>
+                <option value="مذيع إذاعي">مذيع إذاعي</option>
+                <option value="محرر إعلانات">محرر إعلانات</option>
+              </select>
+            </div>
+            <div>
+              <label for="applicantHours">ساعات التواجد اليومية</label>
+              <input id="applicantHours" type="number" min="1" max="24" required placeholder="مثال: 4" />
+            </div>
+          </div>
+
+          <label for="applicantExp">الخبرة في الرول بلاي والصحافة</label>
+          <textarea id="applicantExp" rows="3" required placeholder="اذكر خبرتك السابقة في السيرفرات أو التغطية الإذاعية..."></textarea>
+
+          <button type="submit" class="btn btn-primary">إرسال طلب التقديم</button>
+        </form>
+
+        <div id="applicationSummaryCard" class="panel app-summary">
+          <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;">
+            <h3>ملخص طلب التقديم</h3>
+            <span class="role-badge" id="appDecisionBadge">قيد المراجعة</span>
+          </div>
+          <p id="appSummaryText" style="color: var(--text-muted); margin: 14px 0; white-space: pre-line;"></p>
+          <div class="btn-row">
+            <button type="button" class="btn btn-primary" onclick="decideApplication('مقبول')">قبول الطلب</button>
+            <button type="button" class="btn btn-danger" onclick="decideApplication('مرفوض')">رفض الطلب</button>
+            <button type="button" class="btn btn-outline" onclick="copyApplicationSummary()">نسخ ملخص الطلب</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="decisionAlert" class="decision-alert" role="alertdialog" aria-live="assertive">
+    <h4>إشعار طلب توظيف جديد</h4>
+    <p id="decisionAlertBody"></p>
+    <div class="btn-row">
+      <button type="button" class="btn btn-primary" onclick="decideApplication('مقبول')">قبول الطلب</button>
+      <button type="button" class="btn btn-danger" onclick="decideApplication('مرفوض')">رفض الطلب</button>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <footer>
+    <div class="container">
+      © 2026 شبكة صحافة NewLife (NewLife News Network) — جميع الحقوق محفوظة.
+    </div>
+  </footer>
+
+  <script>
+    let isBroadcastLive = true;
+    let latestApplication = null;
+    let toastTimer = null;
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      if (!toast) return;
+      toast.textContent = message;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2600);
+    }
+
+    function copyCommand(text, successMessage = 'تم النسخ إلى الحافظة') {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => {
+          showToast(successMessage);
+        }).catch(() => {
+          fallbackCopy(text, successMessage);
+        });
+      } else {
+        fallbackCopy(text, successMessage);
+      }
+    }
+
+    function fallbackCopy(text, successMessage) {
+      const temp = document.createElement('textarea');
+      temp.value = text;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand('copy');
+      document.body.removeChild(temp);
+      showToast(successMessage);
+    }
+
+    function toggleLiveBroadcast() {
+      isBroadcastLive = !isBroadcastLive;
+      const dot = document.getElementById('liveDot');
+      const eqBars = document.getElementById('eqBars');
+      const statusText = document.getElementById('liveStatusText');
+      const subtitle = document.getElementById('liveSubtitle');
+      const toggleBtn = document.getElementById('liveToggleBtn');
+
+      if (isBroadcastLive) {
+        dot.classList.remove('off');
+        eqBars.classList.remove('paused');
+        statusText.textContent = 'البث الإذاعي المباشر نشط (/news)';
+        subtitle.textContent = 'المذيعون على الهواء الآن لنقل فعاليات المدينة والإعلانات الرسمية داخل اللعبة.';
+        toggleBtn.textContent = 'إيقاف البث مؤقتاً';
+        showToast('تم تشغيل البث الإذاعي المباشر');
+      } else {
+        dot.classList.add('off');
+        eqBars.classList.add('paused');
+        statusText.textContent = 'البث الإذاعي متوقف مؤقتاً';
+        subtitle.textContent = 'الاستوديو في وضع الاستعداد للفقرة الإخبارية القادمة.';
+        toggleBtn.textContent = 'تشغيل البث المباشر';
+        showToast('تم إيقاف البث مؤقتاً');
+      }
+    }
+
+    function updateAdCalculator() {
+      const unitPrice = Number(document.getElementById('adType').value) || 0;
+      const repeats = Math.max(1, Math.min(20, Number(document.getElementById('adRepeats').value) || 1));
+      const phone = document.getElementById('adPhone').value.trim() || '000-000';
+      const text = document.getElementById('adText').value.trim() || 'اكتب نص إعلانك هنا...';
+
+      const total = unitPrice * repeats;
+      document.getElementById('adPreview').textContent = `[NewLife News] إعلان: ${text} | للتواصل: ${phone}`;
+      document.getElementById('adTotal').textContent = `$${total.toLocaleString('en-US')}`;
+    }
+
+    function copyCurrentAd() {
+      const text = document.getElementById('adText').value.trim();
+      const phone = document.getElementById('adPhone').value.trim();
+      copyCommand(`/ad ${text} | Tel: ${phone}`, 'تم نسخ أمر الإعلان /ad');
+    }
+
+    function buildSummaryString(app) {
+      return [
+        `الاسم (IC): ${app.name}`,
+        `المستوى: ${app.level}`,
+        `الدور المطلوب: ${app.role}`,
+        `ساعات التواجد: ${app.hours} ساعات/يوم`,
+        `الخبرة: ${app.experience}`,
+        `حالة الطلب: ${app.status}`
+      ].join('\n');
+    }
+
+    function submitApplication(event) {
+      event.preventDefault();
+      latestApplication = {
+        name: document.getElementById('applicantName').value.trim(),
+        level: document.getElementById('applicantLevel').value.trim(),
+        role: document.getElementById('applicantRole').value,
+        hours: document.getElementById('applicantHours').value.trim(),
+        experience: document.getElementById('applicantExp').value.trim(),
+        status: 'قيد المراجعة'
+      };
+
+      document.getElementById('appDecisionBadge').textContent = latestApplication.status;
+      document.getElementById('appSummaryText').textContent = buildSummaryString(latestApplication);
+      document.getElementById('applicationSummaryCard').classList.add('visible');
+
+      document.getElementById('decisionAlertBody').textContent =
+        `المتقدم: ${latestApplication.name} | المستوى: ${latestApplication.level} | الدور: ${latestApplication.role} | التواجد: ${latestApplication.hours} ساعات يومياً.`;
+      document.getElementById('decisionAlert').classList.add('open');
+
+      showToast('وصل إشعار جديد لمراجعة طلب التقديم');
+    }
+
+    function decideApplication(decision) {
+      if (!latestApplication) return;
+      latestApplication.status = decision;
+      document.getElementById('appDecisionBadge').textContent = decision;
+      document.getElementById('appSummaryText').textContent = buildSummaryString(latestApplication);
+      document.getElementById('decisionAlert').classList.remove('open');
+      showToast(`تم تحديث حالة طلب ${latestApplication.name} إلى: ${decision}`);
+    }
+
+    function copyApplicationSummary() {
+      if (!latestApplication) return;
+      copyCommand(buildSummaryString(latestApplication), 'تم نسخ ملخص الطلب');
+    }
+
+    updateAdCalculator();
+  </script>
+</body>
+</html>
+
+```
